@@ -70,60 +70,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // ===========================
-// CONTACT FORM HANDLING
-// ===========================
-
-const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
-
-contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const formData = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        phone: document.getElementById('phone').value,
-        message: document.getElementById('message').value
-    };
-
-    // Show loading state
-    formStatus.textContent = 'Sending message...';
-    formStatus.className = 'form-status';
-    formStatus.style.display = 'block';
-
-    // Simulate form submission (replace with actual backend endpoint)
-    try {
-        // For demonstration purposes
-        // In production, replace this with your actual form submission logic
-        // Example: await fetch('/api/contact', { method: 'POST', body: JSON.stringify(formData) })
-
-        await new Promise(resolve => setTimeout(resolve, 1500));
-
-        // Show success message
-        formStatus.textContent = 'Thank you! Your message has been sent successfully.';
-        formStatus.className = 'form-status success';
-
-        // Reset form
-        contactForm.reset();
-
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-            formStatus.style.display = 'none';
-        }, 5000);
-
-    } catch (error) {
-        // Show error message
-        formStatus.textContent = 'Oops! Something went wrong. Please try again.';
-        formStatus.className = 'form-status error';
-
-        // Hide error message after 5 seconds
-        setTimeout(() => {
-            formStatus.style.display = 'none';
-        }, 5000);
-    }
-});
-
-// ===========================
 // CURRENT YEAR IN FOOTER
 // ===========================
 
