@@ -350,79 +350,61 @@ audio {
     background: var(--white);
 }
 
-.contact-form {
-    max-width: 600px;
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    max-width: 800px;
     margin: 0 auto;
+    flex-wrap: wrap;
 }
 
-.form-group {
-    margin-bottom: 1.5rem;
+.social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    background: var(--bg-light);
+    border-radius: 15px;
+    min-width: 150px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: var(--text-dark);
+    text-decoration: none;
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
+.social-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    opacity: 1;
+}
+
+.social-link i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.social-link:hover i {
+    transform: scale(1.1);
+}
+
+.social-link .social-title {
+    font-family: var(--font-secondary);
+    font-size: 1.2rem;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     color: var(--text-dark);
 }
 
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 0.75rem;
-    border: 2px solid #ddd;
-    border-radius: 5px;
+.social-link .social-handle {
     font-family: var(--font-primary);
-    font-size: 1rem;
-    transition: border-color 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--primary-color);
-}
-
-.submit-btn {
-    width: 100%;
-    padding: 1rem;
-    background: var(--primary-color);
-    color: var(--white);
-    border: none;
-    border-radius: 5px;
-    font-family: var(--font-secondary);
-    font-size: 1.1rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(255, 99, 71, 0.4);
-}
-
-.form-status {
-    margin-top: 1rem;
-    padding: 1rem;
-    border-radius: 5px;
-    text-align: center;
-    font-weight: 600;
-    display: none;
-}
-
-.form-status.success {
-    background: #d4edda;
-    color: #155724;
-    display: block;
-}
-
-.form-status.error {
-    background: #f8d7da;
-    color: #721c24;
-    display: block;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-light);
+    margin-top: -0.5rem;
 }
 
 /* ===========================
@@ -517,6 +499,27 @@ audio {
     .clients-logo img {
         max-width: 100%;
         width: 100%;
+    }
+
+    .social-links {
+        gap: 1.5rem;
+    }
+
+    .social-link {
+        min-width: 120px;
+        padding: 1.5rem;
+    }
+
+    .social-link i {
+        font-size: 2.5rem;
+    }
+
+    .social-link .social-title {
+        font-size: 1rem;
+    }
+
+    .social-link .social-handle {
+        font-size: 0.8rem;
     }
 }
 
