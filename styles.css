@@ -508,6 +508,16 @@ audio {
     .testimonials {
         grid-template-columns: 1fr;
     }
+
+    .clients-logo {
+        margin-top: 2rem;
+        padding: 0 1rem;
+    }
+
+    .clients-logo img {
+        max-width: 100%;
+        width: 100%;
+    }
 }
 
 @media (max-width: 480px) {
@@ -525,5 +535,10 @@ audio {
 
     .section-content p {
         font-size: 1rem;
+    }
+
+    .clients-logo {
+        margin-top: 1.5rem;
+        padding: 0 0.5rem;
     }
 }
