@@ -291,6 +291,11 @@ audio {
     height: 100%;
 }
 
+.video-item.vertical {
+    aspect-ratio: 9 / 16;
+    grid-row: span 2; /* optional: lets it sit beside two stacked videos */
+}
+
 /* ===========================
    CLIENTS SECTION
    =========================== */
@@ -351,27 +356,21 @@ audio {
 }
 
 .social-links {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 3rem;
-    max-width: 800px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 700px;
     margin: 0 auto;
-    flex-wrap: wrap;
 }
 
 .social-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 2rem;
-    background: var(--bg-light);
-    border-radius: 15px;
-    min-width: 150px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    color: var(--text-dark);
-    text-decoration: none;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+}
+
+.social-link .social-handle {
+    overflow-wrap: anywhere; /* stops the long email from pushing the card wider */
 }
 
 .social-link:hover {
@@ -405,6 +404,35 @@ audio {
     font-weight: 400;
     color: var(--text-light);
     margin-top: -0.5rem;
+}
+
+/* ===========================
+   FEATURED IMAGE SECTION
+   =========================== */
+
+.featured-section {
+    background: var(--bg-light);
+}
+
+.featured-link {
+    display: block;
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featured-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    opacity: 1;
+}
+
+.featured-link img {
+    width: 100%;
+    height: auto;
 }
 
 /* ===========================
@@ -502,11 +530,10 @@ audio {
     }
 
     .social-links {
-        gap: 1.5rem;
+        gap: 1rem;
     }
 
     .social-link {
-        min-width: 120px;
         padding: 1.5rem;
     }
 
@@ -538,6 +565,10 @@ audio {
 
     .section-content p {
         font-size: 1rem;
+    }
+
+    .social-links {
+        grid-template-columns: 1fr;
     }
 
     .clients-logo {
